@@ -67,8 +67,8 @@
     var p = document.createElement('p');
     p.style.cssText = 'flex:1;min-width:220px;margin:0;';
     p.textContent = out
-      ? 'Ad measurement is off. We still count visits with GoatCounter, which uses no cookies.'
-      : 'We use GoatCounter and the Meta Pixel (Facebook) to see how many people visit and how our ads perform. You can opt out at any time.';
+      ? 'Ad measurement is off.'
+      : 'We use the Meta Pixel (Facebook) to see how our ads perform. You can opt out at any time.';
     var row = document.createElement('div');
     row.style.cssText = 'display:flex;gap:8px;';
     if (out) {
