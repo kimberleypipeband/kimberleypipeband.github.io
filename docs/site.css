@@ -569,3 +569,10 @@ footer b{font:800 15px/1 var(--display);letter-spacing:.2em;text-transform:upper
 .stay-banner h2{font-size:clamp(30px,8.4vw,66px);line-height:.95}
 .stay-banner .copy{font-size:clamp(19px,2.2vw,22px);line-height:1.55;margin:0}
 @media(max-width:560px){.bands-banner::before{background:linear-gradient(180deg,rgba(8,11,18,.62),rgba(8,11,18,.9))}.bb-btn{width:100%;justify-content:space-between;font-size:18px;letter-spacing:.1em;padding-left:24px}}
+
+/* In the news: newsprint look (halftone dots, column rules, faint masthead word) */
+#news{position:relative;isolation:isolate;overflow:hidden;border-top:4px solid var(--scarlet);background-color:var(--night);
+background-image:radial-gradient(rgba(243,236,220,.2) 1.4px,transparent 1.9px),linear-gradient(90deg,rgba(243,236,220,.13) 1px,transparent 1px),linear-gradient(0deg,rgba(243,236,220,.13) 1px,transparent 1px);
+background-size:11px 11px,25% 100%,100% 100%;background-position:0 0,0 0,0 100%}
+#news::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(14,20,36,.96) 0%,rgba(14,20,36,.7) 45%,rgba(14,20,36,.1) 100%)}
+#news::after{content:"NEWS";position:absolute;z-index:-1;right:-.04em;bottom:-.2em;font:900 clamp(140px,26vw,380px)/1 var(--display);letter-spacing:.02em;color:transparent;-webkit-text-stroke:2px rgba(243,236,220,.16);pointer-events:none;user-select:none}
