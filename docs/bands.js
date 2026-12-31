@@ -19,14 +19,14 @@ var HOST={
   story:[
     'Founded in 1927 by brothers Angus and Hamish Scott, the Kimberley Pipe Band has been part of community life in Kimberley for a century. With Angus serving as its first Pipe Major, the band made its public debut leading the Kimberley Day Parade on July 1, 1927.',
     'Through generations of parades, ceremonies and celebrations, it has carried forward Kimberley’s Scottish musical tradition. It is a familiar friend to Royal Canadian Legion Branch 24 in Cranbrook, and a regular at its Remembrance Day services.',
-    'In 2027 it welcomes fellow musicians and guests to this centennial Tattoo, celebrating 100 years of piping, drumming, friendship and community service.'],
+    'In 2027 it welcomes fellow musicians and guests to this centennial Tattoo, celebrating 100 years of piping, drumming, friendship and community service. It thanks the musicians, families, volunteers and supporters who carried the band this far, and welcomes everyone who will carry it next.'],
   timeline:[
     ['1927','Founded by Angus and Hamish Scott; debut in the Kimberley Day Parade, July 1'],
     ['2017','90th anniversary tattoo: a sold-out show with bands from B.C., Alberta and Washington'],
     ['2027','The 100th Anniversary Tattoo at Western Financial Place, Cranbrook']],
   dyk:'The Angus Scott Pipe Band of Spokane, also on this bill, is named for Angus Scott, the Kimberley band’s founding Pipe Major.',
   hero:{src:'docs/images/band-photo.jpg',cap:'The Kimberley Pipe Band today'},
-  then:{src:'docs/images/founders-1927.jpg',cap:'Where it began: the early band, photographed at Jas. Crest Studio, Kimberley.'}
+  then:{src:'docs/images/founders-1927.jpg',cap:'Where it began: the original Kimberley Pipe Band, Kimberley Day, July 1, 1927. Back: G. Taylor, A. Fergus. Front: A. Scott, H. Scott, D. Burke, H. Fraser, J. Ewin. Photo: Jas. Crest Studio, Kimberley.'}
 };
 
 var BANDS=[
