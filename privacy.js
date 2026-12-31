@@ -50,27 +50,24 @@
     var b = document.createElement('button');
     b.type = 'button';
     b.textContent = label;
-    b.style.cssText = 'font:inherit;font-size:13px;cursor:pointer;padding:7px 16px;border-radius:6px;border:1px solid #0b1230;' +
-      (primary ? 'background:#0b1230;color:#fff;' : 'background:#fff;color:#0b1230;');
+    if (primary) b.className = 'p';
     b.addEventListener('click', fn);
     return b;
   }
 
-  function showBar() {
+  /* First visit: a slim line at the top of the page, in the normal flow, so it never covers a button.
+     Opened from the footer link, or when the visitor lands part-way down the page: it floats just
+     above the phone ticket bar. Styles are in docs/site.css (.adnote). */
+  function showBar(floating) {
     if (bar) bar.remove();
     var out = optedOut();
     bar = document.createElement('div');
+    bar.className = floating ? 'adnote float' : 'adnote';
     bar.setAttribute('role', 'region');
     bar.setAttribute('aria-label', 'Ad measurement choices');
-    bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#fff;color:#1a1a1a;border-top:2px solid #c9a227;' +
-      'padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font:13px/1.5 system-ui,sans-serif;box-shadow:0 -2px 8px rgba(0,0,0,.15);';
     var p = document.createElement('p');
-    p.style.cssText = 'flex:1;min-width:220px;margin:0;';
-    p.textContent = out
-      ? 'Ad measurement is off.'
-      : 'We use the Meta Pixel (Facebook) to see how our ads perform. You can opt out at any time.';
+    p.textContent = out ? 'Ad measurement is off.' : 'We use the Meta Pixel to measure our ads.';
     var row = document.createElement('div');
-    row.style.cssText = 'display:flex;gap:8px;';
     if (out) {
       row.appendChild(btn('Turn on', false, function () { store.set('in'); loadPixel(); bar.remove(); }));
       row.appendChild(btn('Close', true, function () { bar.remove(); }));
@@ -79,13 +76,14 @@
       row.appendChild(btn('OK', true, function () { store.set('in'); bar.remove(); }));
     }
     bar.appendChild(p); bar.appendChild(row);
-    document.body.appendChild(bar);
+    if (floating) document.body.appendChild(bar);
+    else document.body.insertBefore(bar, document.body.firstChild);
   }
 
   function init() {
-    if (store.get() === null) showBar();
+    if (store.get() === null) showBar(!!location.hash);
     document.querySelectorAll('[data-kpb-privacy]').forEach(function (a) {
-      a.addEventListener('click', function (e) { e.preventDefault(); showBar(); });
+      a.addEventListener('click', function (e) { e.preventDefault(); showBar(true); });
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
