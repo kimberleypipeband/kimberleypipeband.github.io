@@ -56,8 +56,8 @@
   }
 
   /* First visit: a slim line at the top of the page, in the normal flow, so it never covers a button.
-     Opened from the footer link, or when the visitor lands part-way down the page: it floats just
-     above the phone ticket bar. Styles are in docs/site.css (.adnote). */
+     Opened from the footer link, or when the visitor lands part-way down the page: it floats at
+     the bottom of the screen. Styles are in docs/site.css (.adnote). */
   function showBar(floating) {
     if (bar) bar.remove();
     var out = optedOut();

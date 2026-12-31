@@ -113,6 +113,7 @@
 </section>
 
 <section id="tickets" class="band alt" aria-labelledby="tix-h">
+  <div class="rink" aria-hidden="true"></div>
   <div class="in">
     <div class="sec-head">
       <div class="eyebrow">Tickets</div>
@@ -126,19 +127,8 @@
     </div>
     <div class="buy">
       <a class="btn gold" href="https://cranbrookbucks.goigniter.com/events/45360-kimberley-pipe-band-100th-anniversary-tattoo" data-goatcounter-click="tickets-section" data-goatcounter-title="Ticket button: section" target="_blank" rel="noopener">Buy tickets ↗</a>
-      <p>Pick exact seats on the <b>official Cranbrook Bucks ticketing site</b>, or buy in person at the <b>Cranbrook Bucks office at Western Financial Place</b>.</p>
+      <p>See the seating plan and pick your exact seats on the <b>official Cranbrook Bucks ticketing site</b>, or buy in person at the <b>Cranbrook Bucks office at Western Financial Place</b>.</p>
       <p class="taxnote">That site shows prices before tax ($23.81 kids, $56.19 adult, $66.67 premium). Tax is added at checkout.</p>
-    </div>
-
-    <div class="seat">
-      <div class="stack">
-        <h3>Seating plan</h3>
-        <p class="copy">Premium is sections A, B, Z and N. Tap the plan to enlarge it.</p>
-      </div>
-      <button class="seat-btn" type="button" id="seatOpen" aria-label="Open the seating plan at full size">
-        <img src="docs/images/seating-plan.jpg" alt="Western Financial Place seating plan with lettered arena sections. Premium sections are A, B, Z and N." width="1400" height="1082">
-        <span>Enlarge plan</span>
-      </button>
     </div>
   </div>
 </section>
@@ -245,8 +235,6 @@
 <div class="tartan" aria-hidden="true"></div>
 <footer><div class="in"><div class="fcol"><b>Kimberley Pipe Band · 1927–2027</b><span>The 100th Anniversary Tattoo · Western Financial Place, Cranbrook</span><span>We use the Meta Pixel to measure how our ads perform. <a href="#" data-kpb-privacy>Ad measurement choices</a></span></div><div class="flinks"><a href="mailto:Info@kimberleypipeband.ca">Info@kimberleypipeband.ca</a><a href="https://www.facebook.com/1397696916910297" target="_blank" rel="noopener">Facebook ↗</a></div></div></footer>
 
-<div class="sticky-buy"><a class="btn gold" href="https://cranbrookbucks.goigniter.com/events/45360-kimberley-pipe-band-100th-anniversary-tattoo" data-goatcounter-click="tickets-sticky" data-goatcounter-title="Ticket button: sticky" target="_blank" rel="noopener">Get tickets</a></div>
-
 <dialog id="volDlg" aria-labelledby="volH" style="width:min(760px,calc(100% - 32px))">
   <div class="dlg roles">
     <h3 id="volH" tabindex="-1" autofocus>We need your help</h3>
@@ -285,13 +273,6 @@
   </div>
 </dialog>
 
-<dialog id="seatDlg" aria-label="Seating plan" style="width:min(1000px,calc(100% - 32px))">
-  <div class="dlg">
-    <div class="plan-wrap"><div class="plan-img"><img src="docs/images/seating-plan.jpg" alt="Western Financial Place seating plan. Premium sections are A, B, Z and N."></div></div>
-    <div class="dlg-bar"><span class="where">Premium: sections A, B, Z and N.</span><button class="btn small" type="button" id="closeSeat">Close</button></div>
-  </div>
-</dialog>
-
 <div id="fb-root"></div>
 <script>
   window.fbAsyncInit = function() {
@@ -308,16 +289,13 @@
   var $=function(i){return document.getElementById(i)};
   function show(d){try{d.showModal()}catch(e){d.setAttribute('open','')}}
   function hide(d){try{d.close()}catch(e){d.removeAttribute('open')}}
-  var sd=$('seatDlg');
-  $('seatOpen').onclick=function(){show(sd)};
-  $('closeSeat').onclick=function(){hide(sd)};
   var vd=$('volDlg');
   function openVol(id){show(vd);vd.scrollTop=0;var t=id&&$(id);if(t)t.scrollIntoView({block:'start'})}
   $('volOpen').onclick=function(){openVol()};
   $('hbVol').onclick=function(e){e.preventDefault();openVol()};
   document.querySelectorAll('.vg').forEach(function(b){b.onclick=function(){openVol(b.getAttribute('data-g'))}});
   $('closeVol').onclick=function(){hide(vd)};
-  [sd,vd].forEach(function(d){d.addEventListener('click',function(e){if(e.target===d)hide(d)})});
+  [vd].forEach(function(d){d.addEventListener('click',function(e){if(e.target===d)hide(d)})});
 
   /* Shareable link: www.kimberleypipeband.ca/#volunteer opens the volunteer roles popup */
   function openVolFromHash(){if(location.hash==='#volunteer'&&!vd.open)openVol()}
@@ -350,17 +328,6 @@
       window.addEventListener('load',function(){again();setTimeout(again,250);setTimeout(again,900);setTimeout(again,2200)});
       window.addEventListener('pageshow',function(e){if(e.persisted||!location.hash){moved=false;top0()}});
     }
-  }catch(e){}
-
-  /* Hide the phone ticket bar while a ticket button is already visible */
-  try{
-    var sb=document.querySelector('.sticky-buy'),seen=new Map();
-    var io2=new IntersectionObserver(function(es){
-      es.forEach(function(en){seen.set(en.target,en.isIntersecting)});
-      var any=false;seen.forEach(function(v){if(v)any=true});
-      sb.classList.toggle('off',any);
-    },{rootMargin:'-96px 0px 0px 0px'});
-    ['.hero .btn.xl','#tickets','.final .btn.xl'].forEach(function(q){var t=document.querySelector(q);if(t)io2.observe(t)});
   }catch(e){}
 
   /* Active nav link */
